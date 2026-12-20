@@ -1,0 +1,51 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: gcc-release
+            cxx: g++
+            flags: -DCMAKE_BUILD_TYPE=Release
+          - name: clang-release
+            cxx: clang++
+            flags: -DCMAKE_BUILD_TYPE=Release
+          - name: gcc-asan-ubsan
+            cxx: g++
+            flags: -DCMAKE_BUILD_TYPE=Debug -DTIDEPOOL_SANITIZE=ON -DTIDEPOOL_BUILD_BENCH=OFF
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: CXX=${{ matrix.cxx }} cmake -S . -B build ${{ matrix.flags }} -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
+      - name: Build
+        run: cmake --build build -j
+      - name: Tests
+        run: ./build/tidepool_tests
+      - name: Smoke-run the apps
+        run: |
+          ./build/tidepool_arb_scan --gap-bps 20
+          ./build/tidepool_backtest --days 0.25 --seeds 2 --suite all
+          ./build/tidepool_live_engine --events 20000 --rate 20000
+      - name: Benchmarks (quick)
+        if: matrix.name != 'gcc-asan-ubsan'
+        run: ./build/tidepool_bench --quick
+
+  reference-vectors:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Regenerate golden vectors and check they are unchanged
+        run: |
+          python3 tools/uniswap_ref.py --out /tmp/vectors --seed 7
+          diff -r /tmp/vectors tests/data

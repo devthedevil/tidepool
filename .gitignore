@@ -1,0 +1,9 @@
+build*/
+cmake-build-*/
+compile_commands.json
+.cache/
+.vscode/
+.idea/
+__pycache__/
+*.csv
+!docs/sample_series.csv

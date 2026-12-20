@@ -1,0 +1,22 @@
+pool: 3000 USDC/ETH, fee 0.05%, TVL $100M, active liquidity 1.213e+19
+cex:  bid 3005.85 / ask 3006.15  (mispricing -20.0 bps)
+gas:  12.5 gwei -> $4.88 per swap
+
+arbitrage: BUY 72.1921 ETH on the DEX, sell on the CEX
+  DEX leg             216755.27 USDC   (exact pool quote, LP fee included)
+  CEX leg             216926.29 USDC   (book walk)
+  gross                  171.03
+  CEX taker fee          -43.39
+  gas                     -4.88
+  net                    122.76 USDC   (5.66 bps of notional)
+  pool after            3001.96 USDC/ETH
+
+public-mempool exposure (worst-case sandwich at each amountOutMin):
+  tolerance  profitable   attacker profit  our loss        
+      5 bps  no                    -0.00             0.00
+     10 bps  no                    -0.00             0.00
+     30 bps  no                    -0.00             0.00
+     50 bps  no                    -0.00             0.00
+    100 bps  no                    -0.00             0.01
+
+routing: expected cost public $170.61 (best tolerance 10 bps) vs private $74.18 (tip $12.28) -> private

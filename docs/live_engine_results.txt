@@ -1,0 +1,10 @@
+tidepool live engine: 200000 events at 20000/s (0 dropped), 29676 DEX swaps applied
+note: 2 hardware threads for 3 busy-polling threads; queueing latency here is
+      dominated by preemption. Use >= 4 cores with --pin for representative tails.
+opportunities: 328; risk accepted 325, rejected 3
+
+engine processing per event        n=200000    mean=    5518ns  p50=    304ns  p99=   41984ns  p99.9=   62464ns  max=  4061063ns
+event -> processed (incl. queueing) n=200000    mean=  498705ns  p50=   1408ns  p99= 5242880ns  p99.9= 8388608ns  max= 11073624ns
+arb sizing (on a band cross)       n=62290     mean=   16310ns  p50=   1952ns  p99=   54272ns  p99.9=   69632ns  max=  4060781ns
+event -> order decision            n=328       mean=  562806ns  p50=  39936ns  p99= 6422528ns  p99.9= 9961472ns  max=  9901733ns
+decision -> risk ack (gateway)     n=328       mean= 1859402ns  p50=1933312ns  p99= 3997696ns  p99.9= 3997696ns  max=  4088054ns

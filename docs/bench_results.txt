@@ -1,0 +1,16 @@
+tidepool microbenchmarks (median of batches)
+
+U256 mul_div (512-bit intermediate)                        55.3 ns/op
+TickMath get_sqrt_ratio_at_tick                           116.0 ns/op
+TickMath get_tick_at_sqrt_ratio                           280.9 ns/op
+SwapMath compute_swap_step (exact in)                     355.2 ns/op
+Pool::quote $10k (no tick crossed)                        721.5 ns/op
+Pool::quote $5M (crosses 8 initialised ticks)              3.83 us/op
+Pool::swap $10k + swap back (state commit)                 1.63 us/op
+  pool price after the commit benchmark                 3007.03 (drift from round trips)
+Arbitrageur::find (20 bp gap, full sizing)                48.08 us/op
+Arbitrageur::find (4 bp gap, inside band)                 237.5 ns/op
+max_sandwich ($750k victim, 50 bps)                      121.15 us/op
+SpscQueue push+pop (same thread)                            2.4 ns/op
+
+backtest throughput                                       11126 blocks/s (0.16 s for 1800 blocks, LP + arb desk + MEV routing)
