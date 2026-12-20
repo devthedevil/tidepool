@@ -1,5 +1,7 @@
 # tidepool
 
+[![ci](https://github.com/devthedevil/tidepool/actions/workflows/ci.yml/badge.svg)](https://github.com/devthedevil/tidepool/actions/workflows/ci.yml)
+
 **A C++20 engine for concentrated-liquidity market making, CEX/DEX arbitrage and MEV-aware execution on Uniswap v3/v4-style AMMs.**
 
 tidepool combines four things that a DeFi trading desk runs together:
